@@ -4,17 +4,6 @@ A client-side experimental desktop and fictional protocol browser built around a
 
 Live demo: https://glitchynet.ccrk007.workers.dev
 
-## Screenshots
-
-### Landing gateway
-![GLITCH://INTERNET landing page](docs/screenshots/landing.png)
-
-### Desktop and system monitor
-![GLITCH://INTERNET desktop environment](docs/screenshots/desktop.png)
-
-### Fictional world (`void://`)
-![VOID protocol world inside Ghost Browser](docs/screenshots/void-world.png)
-
 ## Features
 
 - Corrupted desktop environment with draggable, resizable windows, dock controls, and four utilities (`FILE_SYSTEM.SYS`, `SYS_MONITOR.BIN`, `CONN_LOG.DAT`, `RECOVERED_NOTES.TXT`).
