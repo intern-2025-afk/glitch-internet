@@ -7,13 +7,13 @@ Live demo: https://glitchynet.ccrk007.workers.dev
 ## Screenshots
 
 ### Landing gateway
-![GLITCH://INTERNET landing page](screenshots/landing.png)
+![GLITCH://INTERNET landing page](https://raw.githubusercontent.com/intern-2025-afk/glitch-internet/assets/landing.png)
 
 ### Desktop and system monitor
-![GLITCH://INTERNET desktop environment](screenshots/desktop.png)
+![GLITCH://INTERNET desktop environment](https://raw.githubusercontent.com/intern-2025-afk/glitch-internet/assets/desktop.png)
 
 ### Fictional world (`void://`)
-![VOID protocol world inside Ghost Browser](screenshots/void-world.png)
+![VOID protocol world inside Ghost Browser](https://raw.githubusercontent.com/intern-2025-afk/glitch-internet/assets/void-world.png)
 
 ## Features
 
