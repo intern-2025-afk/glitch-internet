@@ -1,0 +1,97 @@
+.signal-world {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.signal-scope {
+  border: 1px solid var(--color-border-active);
+  background-color: rgba(5, 6, 6, 0.92);
+  padding: var(--space-2);
+}
+
+.signal-scope canvas {
+  display: block;
+  width: 100%;
+  height: 112px;
+}
+
+.signal-tuner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(14, 18, 16, 0.72);
+  padding: var(--space-3);
+}
+
+.signal-tuner__readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.signal-tuner__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.signal-freq {
+  --sig-strength: 0;
+  --sig-chroma: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--color-phosphor);
+  opacity: calc(0.76 + var(--sig-strength) * 0.24);
+  letter-spacing: calc(var(--tracking-tight) + (1 - var(--sig-strength)) * 0.035em);
+  text-shadow:
+    calc(var(--sig-chroma) * 1.35px) 0 0 rgba(0, 255, 136, 0.34),
+    calc(var(--sig-chroma) * -1.35px) 0 0 rgba(255, 85, 85, 0.28);
+}
+
+.signal-freq[data-locked='true'] {
+  color: var(--color-phosphor);
+}
+
+html[data-fx-mode='reduced'] .signal-freq {
+  opacity: 1;
+  letter-spacing: var(--tracking-tight);
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-freq {
+    opacity: 1;
+    letter-spacing: var(--tracking-tight);
+    text-shadow: none;
+  }
+}
+
+.signal-slider {
+  width: 100%;
+}
+
+.signal-discoveries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-2);
+}
+
+.signal-card {
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(8, 10, 9, 0.76);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.signal-card--locked {
+  border-color: var(--color-border-active);
+}
+

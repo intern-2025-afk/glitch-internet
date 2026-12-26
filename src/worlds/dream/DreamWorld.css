@@ -1,0 +1,128 @@
+.dream-world {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  overflow: hidden;
+  background-color: var(--color-void);
+}
+
+.dream-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.dream-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dream-fallback {
+  width: 100%;
+  height: 100%;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(71, 230, 139, 0.05) 0px,
+      rgba(71, 230, 139, 0.05) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    radial-gradient(circle at 50% 45%, rgba(217, 155, 56, 0.08), var(--color-void) 75%);
+}
+
+.dream-fallback--state-2 {
+  filter: hue-rotate(40deg);
+}
+
+.dream-layer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dream-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dream-arch {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.dream-portal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.8rem;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(8, 10, 9, 0.82);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: left;
+  cursor: pointer;
+  transform: perspective(600px) rotateX(1deg);
+  transition: border-color 180ms ease, transform 220ms var(--ease-out-expo), color 180ms ease;
+}
+
+.dream-portal::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-phosphor), var(--color-phosphor)) left top / 2px 2px no-repeat,
+    linear-gradient(var(--color-phosphor), var(--color-phosphor)) right top / 2px 2px no-repeat,
+    linear-gradient(var(--color-phosphor), var(--color-phosphor)) left bottom / 2px 2px no-repeat,
+    linear-gradient(var(--color-phosphor), var(--color-phosphor)) right bottom / 2px 2px no-repeat;
+  opacity: 0.45;
+  transition: inset 180ms var(--ease-out-expo), opacity 180ms ease;
+}
+
+.dream-portal:hover::after,
+.dream-portal:focus-visible::after {
+  inset: 2px;
+  opacity: 0.95;
+}
+
+.dream-portal:hover,
+.dream-portal:focus-visible {
+  border-color: var(--color-phosphor);
+  color: var(--color-text-primary);
+  box-shadow: 0 8px 26px rgba(71, 230, 139, 0.09);
+  transform: perspective(600px) translateY(-3px);
+}
+
+.dream-portal:active {
+  transform: scale(0.988);
+}
+
+.dream-portal--anomaly {
+  border-style: dashed;
+  border-color: rgba(217, 155, 56, 0.55);
+}
+
+.dream-panel {
+  border: 1px solid var(--color-border-active);
+  background-color: rgba(6, 7, 7, 0.88);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+

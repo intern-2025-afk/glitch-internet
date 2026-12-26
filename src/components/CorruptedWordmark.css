@@ -1,0 +1,98 @@
+.wordmark-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  --wm-shift-x: 0px;
+  --wm-shift-y: 0px;
+  --wm-skew: 0deg;
+  --wm-split: 1.5px;
+  user-select: none;
+}
+
+.wordmark {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 8.8vw, 9.25rem);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tighter);
+  line-height: 0.96;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  transform: skewX(var(--wm-skew));
+  transition: transform 160ms var(--ease-out-expo);
+}
+
+.wordmark__main {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  text-shadow: 0 0 28px rgba(71, 230, 139, 0.08);
+}
+
+.wordmark__protocol,
+.wordmark__suffix {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.wm-char {
+  display: inline-block;
+}
+
+.wordmark__protocol {
+  color: var(--color-phosphor);
+}
+
+.wordmark__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  transition: transform 120ms var(--ease-out-expo), opacity 180ms ease;
+}
+
+.wordmark__layer--cyan {
+  z-index: 1;
+  color: rgba(89, 216, 230, 0.72);
+  transform: translate3d(calc(var(--wm-split) * -1 + var(--wm-shift-x) * -0.4), var(--wm-shift-y), 0);
+  clip-path: inset(8% 0 42% 0);
+}
+
+.wordmark__layer--red {
+  z-index: 1;
+  color: rgba(217, 74, 86, 0.72);
+  transform: translate3d(calc(var(--wm-split) + var(--wm-shift-x) * 0.4), calc(var(--wm-shift-y) * -1), 0);
+  clip-path: inset(56% 0 10% 0);
+}
+
+.wordmark-wrap--hovered {
+  --wm-split: 5px;
+}
+
+.wordmark-wrap--hovered .wordmark__layer {
+  opacity: 0.85;
+}
+
+.wordmark-wrap--corrupting .wordmark__layer--cyan {
+  clip-path: inset(18% 0 24% 0);
+  transform: translate3d(-7px, 1px, 0);
+}
+
+.wordmark-wrap--corrupting .wordmark__layer--red {
+  clip-path: inset(44% 0 12% 0);
+  transform: translate3d(7px, -1px, 0);
+}
+
+.wordmark-wrap--flicker .wordmark__protocol {
+  opacity: 0.68;
+}
+
+html[data-fx-mode='reduced'] .wordmark__layer {
+  display: none;
+}
+
+html[data-fx-mode='reduced'] .wordmark {
+  transform: none;
+}
+

@@ -1,0 +1,117 @@
+.lost-world {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lost-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lost-search {
+  flex: 1;
+  min-width: 180px;
+  height: 30px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.lost-search:focus {
+  outline: none;
+  border-color: var(--color-phosphor);
+}
+
+.lost-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lost-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(14, 18, 16, 0.65);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.lost-row:hover,
+.lost-row:focus-visible {
+  border-color: var(--color-phosphor);
+  background-color: var(--color-phosphor-ghost);
+  color: var(--color-text-primary);
+  transform: translateX(2px);
+}
+
+.lost-row:active {
+  transform: scale(0.992);
+}
+
+.lost-row--matched {
+  border-left: 2px solid var(--color-phosphor);
+  background: linear-gradient(
+    90deg,
+    rgba(71, 230, 139, 0.08) 0%,
+    rgba(14, 18, 16, 0.68) 46%
+  );
+}
+
+.lost-row__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lost-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lost-row__domain {
+  color: var(--color-phosphor);
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lost-row__desc {
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+}
+
+.lost-row__seen {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .lost-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .lost-row__seen {
+    display: none;
+  }
+}
+

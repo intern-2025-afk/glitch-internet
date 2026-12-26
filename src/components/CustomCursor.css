@@ -1,0 +1,62 @@
+.glitch-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(216, 221, 217, 0.72);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  will-change: transform, opacity;
+  opacity: 0;
+  transition:
+    width 180ms var(--ease-out-expo),
+    height 180ms var(--ease-out-expo),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    border-radius 180ms ease,
+    opacity 180ms ease;
+}
+
+.glitch-cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  background-color: var(--color-phosphor);
+  transform: translate(-50%, -50%);
+}
+
+.glitch-cursor--visible {
+  opacity: 1;
+}
+
+.glitch-cursor--interactive {
+  width: 40px;
+  height: 40px;
+  border-color: var(--color-phosphor);
+  background-color: rgba(71, 230, 139, 0.08);
+  border-radius: 0;
+}
+
+.glitch-cursor--wordmark {
+  width: 56px;
+  height: 56px;
+  border-color: var(--color-warn-red);
+  background-color: rgba(217, 74, 86, 0.07);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .glitch-cursor {
+    display: none !important;
+  }
+}
+
+body.has-glitch-cursor,
+body.has-glitch-cursor * {
+  cursor: none !important;
+}
+

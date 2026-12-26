@@ -1,0 +1,83 @@
+:root {
+  /* Palette — Near-black & technologically corrupted phosphor */
+  --color-void: #050606;
+  --color-bg: #080a09;
+  --color-surface: #0e1210;
+  --color-surface-elevated: #141917;
+
+  /* Typography colors */
+  --color-text-primary: #d8ddd9;
+  --color-text-secondary: #a4ada7;
+  --color-text-muted: #828c86;
+
+  /* Restrained phosphor-green accent */
+  --color-phosphor: #47e68b;
+  --color-phosphor-dim: #247a49;
+  --color-phosphor-ghost: rgba(71, 230, 139, 0.08);
+
+  /* Occasional warning signals */
+  --color-warn-amber: #d99b38;
+  --color-warn-red: #d94a56;
+
+  /* Hairline structural borders */
+  --color-border-subtle: rgba(216, 221, 217, 0.11);
+  --color-border-strong: rgba(216, 221, 217, 0.24);
+  --color-border-active: rgba(71, 230, 139, 0.42);
+
+  /* Typography families (anti-default: no Inter / Roboto) */
+  --font-display: 'Space Grotesk', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-display: clamp(2.25rem, 6vw, 4.75rem);
+
+  /* Tracking & line-heights */
+  --tracking-tighter: -0.04em;
+  --tracking-tight: -0.02em;
+  --tracking-mono: 0.04em;
+  --leading-none: 1;
+  --leading-italic-safe: 1.12;
+  --leading-body: 1.55;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --shell-pad-x: clamp(1rem, 3vw, 2.5rem);
+  --shell-pad-y: clamp(0.875rem, 2vw, 1.5rem);
+
+  /* Radii — sharp architectural edges */
+  --radius-none: 0px;
+  --radius-hairline: 2px;
+
+  /* Z-index layering stack (DOM + WebGL + Canvas 2D + Windows + FX + Cursor) */
+  --z-webgl-bg: 0;
+  --z-base: 10;
+  --z-canvas-fx: 20;
+  --z-windows: 30;
+  --z-shell-chrome: 40;
+  --z-glitch-overlay: 50;
+  --z-cursor: 90;
+
+  /* Motion */
+  --duration-instant: 90ms;
+  --duration-fast: 180ms;
+  --duration-base: 380ms;
+  --duration-slow: 720ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+

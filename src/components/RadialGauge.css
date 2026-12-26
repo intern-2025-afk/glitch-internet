@@ -1,0 +1,88 @@
+.radial-gauge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(5, 6, 6, 0.72);
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+
+.radial-gauge__svg {
+  display: block;
+  width: 112px;
+  height: auto;
+  overflow: visible;
+}
+
+.radial-gauge--compact .radial-gauge__svg {
+  width: 88px;
+}
+
+.radial-gauge__ticks {
+  stroke: rgba(216, 221, 217, 0.22);
+  stroke-width: 1.5;
+}
+
+.radial-gauge__track {
+  stroke: rgba(216, 221, 217, 0.12);
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+}
+
+.radial-gauge__arc {
+  stroke: var(--color-phosphor);
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+  transition:
+    stroke-dashoffset 260ms var(--ease-out-expo),
+    stroke 180ms ease;
+}
+
+.radial-gauge--warn .radial-gauge__arc {
+  stroke: var(--color-warn-amber);
+}
+
+.radial-gauge--red .radial-gauge__arc {
+  stroke: var(--color-warn-red);
+}
+
+.radial-gauge__needle {
+  transition: transform 260ms var(--ease-out-expo);
+}
+
+.radial-gauge__pointer {
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+}
+
+.radial-gauge__num {
+  fill: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.radial-gauge__unit {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+}
+
+.radial-gauge__bound {
+  fill: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.radial-gauge__label {
+  font-size: 0.625rem;
+  letter-spacing: 0.07em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+

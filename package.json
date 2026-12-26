@@ -1,0 +1,27 @@
+{
+  "name": "glitch-internet",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check": "node --experimental-strip-types src/router/protocol.check.ts && node --experimental-strip-types src/engines/windowManager.check.ts && node --experimental-strip-types src/browser/browserEngine.check.ts && node --experimental-strip-types src/worlds/worlds.check.ts && node --experimental-strip-types src/lab/glitchLab.check.ts && node --experimental-strip-types src/terminal/terminal.check.ts && node --experimental-strip-types src/mystery/narrative.check.ts && node --experimental-strip-types src/events/events.check.ts && node --experimental-strip-types src/audio/audio.check.ts && node --experimental-strip-types src/utils/ux.check.ts"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}

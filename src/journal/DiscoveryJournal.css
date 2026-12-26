@@ -1,0 +1,266 @@
+.journal-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-mono);
+}
+
+.journal-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border-active);
+  background-color: rgba(14, 18, 16, 0.78);
+}
+
+.journal-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 42%) 1fr;
+  gap: var(--space-3);
+  flex: 1;
+  min-height: 0;
+}
+
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  border-right: 1px solid var(--color-border-subtle);
+  padding-right: var(--space-2);
+}
+
+.journal-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(8, 10, 9, 0.7);
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.journal-entry:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.journal-entry--active {
+  border-color: var(--color-phosphor);
+  background-color: var(--color-phosphor-ghost);
+  color: var(--color-text-primary);
+}
+
+.journal-entry--locked {
+  opacity: 0.66;
+}
+
+.journal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(6, 7, 7, 0.86);
+}
+
+.journal-relations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.journal-redacted-box {
+  padding: var(--space-3);
+  border: 1px dashed rgba(217, 155, 56, 0.45);
+  background-color: rgba(14, 18, 16, 0.5);
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+}
+
+@media (max-width: 640px) {
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journal-list {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding-right: 0;
+    padding-bottom: var(--space-2);
+    max-height: 190px;
+  }
+}
+
+/* Clue Relationship Schematic */
+.clue-schematic {
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(6, 7, 7, 0.86);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.clue-schematic__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.clue-schematic__scroll {
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clue-schematic__canvas {
+  position: relative;
+  min-width: 440px;
+  height: 190px;
+  border: 1px solid rgba(216, 221, 217, 0.1);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(71, 230, 139, 0.03), transparent 72%),
+    rgba(5, 6, 6, 0.88);
+}
+
+.clue-schematic__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clue-schematic__guide {
+  stroke: rgba(216, 221, 217, 0.08);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.5 1.5;
+}
+
+.clue-schematic__edge {
+  stroke: rgba(216, 221, 217, 0.22);
+  stroke-width: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.clue-schematic__edge--related {
+  stroke-dasharray: 3 3;
+}
+
+.clue-schematic__edge--discovered {
+  stroke: rgba(71, 230, 139, 0.38);
+}
+
+.clue-schematic__edge--active {
+  stroke: var(--color-phosphor);
+  stroke-width: 1.35;
+}
+
+.clue-schematic__col-labels span {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-size: 0.5625rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.clue-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 48px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid rgba(216, 221, 217, 0.26);
+  background-color: #070908;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.clue-node--sealed {
+  border-style: dashed;
+}
+
+.clue-node--found {
+  border-color: rgba(71, 230, 139, 0.5);
+  color: var(--color-text-primary);
+  background-color: rgba(11, 17, 14, 0.92);
+}
+
+.clue-node--selected,
+.clue-node:hover,
+.clue-node:focus-visible {
+  border-color: var(--color-phosphor);
+  border-style: solid;
+  color: var(--color-phosphor);
+  background-color: rgba(71, 230, 139, 0.14);
+  z-index: 2;
+}
+
+.clue-schematic__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 0.5625rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.clue-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.clue-matrix__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clue-matrix__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--color-border-subtle);
+  background-color: rgba(5, 6, 6, 0.72);
+  font-size: 0.6875rem;
+}
+
+.clue-matrix__expr {
+  flex: 1 1 180px;
+  color: var(--color-text-secondary);
+}
+

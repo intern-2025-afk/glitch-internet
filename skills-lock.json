@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "gsap-creative-engineering": {
+      "commit": "e1678a8727aab0ad2bad7fbacff57939fae7efbf",
+      "computedHash": "414a69538c127c061d84525dfce365936eab3037ef0a282b9474e0b578445752",
+      "skillPath": "skills/gsap-creative-engineering/SKILL.md",
+      "source": "maessamx/gsap-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

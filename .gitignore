@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+dist-ssr/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and local caches
+logs/
+*.log
+npm-debug.log*
+.vite/
+.eslintcache
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/*
+!.vscode/extensions.json
+
+# Local QA artifacts
+qa-before-after/
+phase1-qa-out/
+phase2-qa-out/
+phase3-qa-out/
+edge-profile*
+
